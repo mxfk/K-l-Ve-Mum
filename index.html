@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Kül ve Mum</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap">
+<style>
+:root{--bg:#e3d3ae;--bg2:#cdbb91;--txt:#2a1c10;--mut:#6b573a;--gold:#b07a14;--b:min(22vw,12.5vh,150px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14100c;--bg2:#241a12;--txt:#efe2c4;--mut:#a8946f;--gold:#d9a441}}
+:root[data-theme="dark"]{--bg:#14100c;--bg2:#241a12;--txt:#efe2c4;--mut:#a8946f;--gold:#d9a441}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 0,var(--bg2),var(--bg) 70%);color:var(--txt);font-family:Cinzel,Georgia,"Times New Roman",serif;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;gap:6px;padding:6px;max-width:960px;margin:0 auto}
+.top{display:flex;flex-direction:column;gap:3px;font-size:12px}
+.row{display:flex;justify-content:space-between;color:var(--mut)}
+.beam{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,#8d2f20 0,#8d2f20 50%,#b88a22 50%,#b88a22 100%);border:2px solid #5a3d1d;overflow:hidden}
+.beam i{position:absolute;top:0;bottom:0;width:1px;background:#0006}
+.mk{position:absolute;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#f3e3b5;border:3px solid #3b2812;transition:left .4s}
+#msg{text-align:center;min-height:16px;color:var(--gold);font-weight:700}
+.hd,.lanes{display:flex;gap:6px;justify-content:center}
+.hd{--cw:calc(var(--b)*.85);overflow-x:auto;min-height:calc(var(--b)*1.3);justify-content:safe center;padding:2px}
+.lanes{--cw:var(--b)}
+.ln{width:var(--cw);height:calc(var(--cw)*1.4);border:2px dashed #8a7a5a55;border-radius:9px;display:grid;place-items:center;color:#8a7a5a55;font-size:20px}
+.ln.ok{border-color:var(--gold);color:var(--gold);animation:pl 1s infinite}
+@keyframes pl{50%{background:#d9a44122}}
+.c{flex:0 0 auto;width:var(--cw);height:calc(var(--cw)*1.4);border-radius:9px;background:linear-gradient(160deg,#efdfb8,#cdb482);color:#2a1c10;border:2px solid #6b4a25;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;font-size:calc(var(--cw)*.17);box-shadow:0 3px 8px #0007;cursor:pointer;user-select:none;transition:transform .2s,box-shadow .2s}
+.foe .c{border-color:#7a2a1e;background:linear-gradient(160deg,#e6cfb0,#c29a7a)}
+.c .ic{font-size:calc(var(--cw)*.42);line-height:1}
+.c .nm{font-weight:700;font-size:1em;text-align:center;line-height:1}
+.c .sk{font-size:.82em;font-weight:700;opacity:1;text-align:center;line-height:1.05;margin-top:2px;color:#4a2a68}
+.c .a,.c .h{position:absolute;bottom:-5px;width:calc(var(--cw)*.3);height:calc(var(--cw)*.3);border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;border:2px solid #2a1c10;font-size:1.05em}
+.c .a{left:-5px;background:#a8452d}.c .h{right:-5px;background:#3f7d3b}
+.c .mn,.c .pw{position:absolute;top:-6px;min-width:calc(var(--cw)*.3);height:calc(var(--cw)*.28);border-radius:10px;display:grid;place-items:center;font-size:.8em;font-weight:700;border:2px solid #2a1c10;padding:0 3px;color:#fff}
+.c .mn{left:-5px;background:#2f78a3}.c .pw{right:-5px;background:#8a6414}
+.c .bd{position:absolute;top:30%;right:2px;font-size:1.1em}
+.c.sel{transform:translateY(-8px);box-shadow:0 0 0 3px var(--gold),0 8px 14px #000a}
+.c.tg{animation:pl 0.8s infinite;box-shadow:0 0 0 3px #e0553b}
+.c.fz{filter:saturate(.4) hue-rotate(160deg) brightness(1.1)}
+.c.rdy{box-shadow:0 0 0 2px #5db1e0,0 3px 8px #0007}
+.c.hit{animation:sh .3s}
+.c.lgp{transform:translateY(-16px)}.c.lga{transform:translateY(16px)}
+.c.gl{box-shadow:0 0 16px 6px #b57cf0}
+@keyframes sh{25%{transform:translateX(-6px);filter:brightness(1.6) sepia(1) hue-rotate(-30deg)}75%{transform:translateX(6px)}}
+.fl{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-weight:700;font-size:1.5em;pointer-events:none;animation:fu 1s forwards;text-shadow:0 0 4px #000,0 0 2px #000;z-index:5}
+.fl.r{color:#ff6a4d}.fl.g{color:#8fe36b}.fl.b{color:#7fd0ff}
+@keyframes fu{to{top:-30%;opacity:0}}
+.info{display:flex;gap:8px;align-items:stretch;background:var(--bg2);border:2px solid #5a3d1d;border-radius:10px;padding:8px;min-height:92px}
+.in{flex:1;font-size:14px;line-height:1.35;display:flex;flex-direction:column;gap:4px}
+.in b{font-size:14px;color:var(--gold)}
+.btns{display:flex;flex-direction:column;gap:6px;justify-content:center}
+button{font:700 13px Cinzel,Georgia,serif;padding:9px 12px;border-radius:8px;border:2px solid #5a3d1d;background:linear-gradient(#c99a3a,#9a6e1c);color:#1c1208;cursor:pointer}
+button.s{background:linear-gradient(#8a5bc0,#5f3a94);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+#ov{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:20;padding:16px}
+#ov.on{display:grid}
+.box{max-width:430px;background:var(--bg2);border:3px solid var(--gold);border-radius:14px;padding:20px;text-align:center;color:var(--txt)}
+.box h1{margin:0 0 6px;font-size:28px;color:var(--gold)}
+.box p,.box li{font-size:13.5px;line-height:1.5;text-align:left;margin:4px 0}
+.box ul{padding-left:18px;margin:8px 0 14px}
+</style></head><body>
+<div id="app"></div><div id="ov"></div>
+<script>
+const P=[
+['Sincap','🐿️',0,2,1,1,['Yem Bul',2,'draw',1]],['Fare','🐀',1,1,0,1,['Kemirme',2,'dmg',2]],
+['Kurt','🐺',2,2,0,1,['Pençe',3,'dmg',3]],['Ayı','🐻',3,5,0,1,['Gürleme',4,'sweep',1]],
+['Karga','🐦‍⬛',1,2,1,1,['Kör Et',2,'freeze',1]],['Yılan','🐍',1,2,0,1,['Zehirli Diş',3,'dmg',4]],
+['Baykuş','🦉',1,3,0,1,['Bilgelik',3,'draw',2]],['Şifacı','🧙',0,3,1,1,['Şifa',2,'heal',3]],
+['Rahip','⛪',1,4,0,1,['Kutsal Kalkan',2,'shield',3]],['Savaşçı','⚔️',3,3,0,1,['Öfke',3,'buff',2]],
+['Büyücü','🔮',1,2,2,1,['Ateş Topu',4,'dmg',5]],['İskelet','💀',1,1,0,0,null],
+['Tilki','🦊',2,1,1,1,['Hırsızlık',2,'scale',1]],['Boğa','🐂',4,4,0,0,['Hücum',4,'scale',2]],
+['Ejderha','🐉',4,6,0,1,['Alev Nefesi',6,'sweep',3]],['Vampir','🧛',2,3,0,1,['Kan Emme',2,'drain',2]],
+['Golem','🗿',2,7,3,0,['Taş Zırh',3,'shield',4]],['Hayalet','👻',2,1,0,1,['Korku',3,'freeze',1]],
+['Örümcek','🕷️',1,2,0,1,['Yavru Çağır',3,'summon',1]],['Mantar','🍄',0,2,0,1,['Spor',2,'mana',1]],
+['Kaplan','🐯',4,3,0,1,['Pusu',3,'dmg',3]],['Melek','😇',2,4,0,1,['Kutsama',4,'heal',5]],
+['Kral','👑',3,5,1,1,['Ferman',4,'mana',2]],['Şeytan','😈',5,4,0,1,['Cehennem',5,'scale',3]],
+['Kurbağa','🐸',1,3,0,1,['Dil Fırlat',2,'dmg',2]],['Timsah','🐊',3,4,0,0,null]];
+const SK=['İskelet','💀',1,1,0,0,null],WIN=6;
+const TT={dmg:'e',drain:'e',freeze:'e',heal:'a',buff:'a',shield:'a'};
+const DS={dmg:p=>`Düşman karta ${p} hasar verir`,drain:p=>`${p} hasar verir, kendini iyileştirir`,freeze:()=>`Düşman kartı 1 tur dondurur`,heal:p=>`Dost karta ${p} can verir`,buff:p=>`Dost kartın saldırısı +${p}`,shield:p=>`Dost karta ${p} kalkan verir`,scale:p=>`Terazi senin lehine ${p} kayar`,draw:p=>`${p} kart çeker`,sweep:p=>`Tüm düşman kartlara ${p} hasar`,mana:p=>`Tüm dost kartlara +${p} mana`,summon:()=>`Boş şeride 1/1 İskelet çağırır`};
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),pick=a=>a[Math.random()*a.length|0];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let uid=0,G;
+function mk(t){const s=t[2]*1.5+t[3]*.8+(t[6]?1.5:0);return{id:++uid,n:t[0],ic:t[1],atk:t[2],hp:t[3],mh:t[3],m:t[4],mg:t[5],sk:t[6]?{n:t[6][0],c:t[6][1],t:t[6][2],p:t[6][3]}:null,fr:0,sh:0,used:0,pw:s<5.5?1:s<9?2:3}}
+function newGame(){
+ const side=()=>({d:shuf([...P,...P]).slice(0,20).map(mk),h:[],b:[null,null,null,null]});
+ G={s:{p:side(),a:side()},sc:0,turn:'p',slots:3,sel:null,mode:null,busy:false,over:0,msg:'',fq:[]};
+ draw('p',4);draw('a',4);startTurn('p');$('#ov').classList.remove('on')}
+function draw(s,n){const S=G.s[s];for(let i=0;i<n;i++)if(S.d.length&&S.h.length<8)S.h.push(S.d.pop())}
+function msg(t){G.msg=t}
+function fl(id,t,c){G.fq.push([id,t,c])}
+function find(id){for(const s of['p','a'])for(const z of['h','b']){const i=G.s[s][z].findIndex(c=>c&&c.id==id);if(i>=0)return{s,z,i,c:G.s[s][z][i]}}}
+function startTurn(s){G.turn=s;G.s[s].b.forEach(c=>{if(c){c.m=Math.min(9,c.m+c.mg);c.used=0}});draw(s,1);if(s=='p')G.slots=3;msg(s=='p'?'Senin turun: kartlarına mana geldi.':'Rakibin turu…');render()}
+function shift(s,n){G.sc+=s=='p'?n:-n;fl('beam',(s=='p'?'+':'-')+n,s=='p'?'g':'r');if(Math.abs(G.sc)>=WIN&&!G.over){G.over=G.sc>0?1:-1;setTimeout(end,900)}}
+function hit(c,n){if(c.sh){const a=Math.min(c.sh,n);c.sh-=a;n-=a}c.hp-=n;fl(c.id,'-'+n,'r');c.ht=1;if(c.hp<=0)for(const s of['p','a']){const i=G.s[s].b.indexOf(c);if(i>=0)G.s[s].b[i]=null}}
+function cardH(c,z,s){
+ const sel=G.sel==c.id,tg=G.mode&&z=='b'&&(G.mode=='e'?s=='a':s=='p'),rdy=c.sk&&c.m>=c.sk.c&&!c.used&&z=='b';
+ const cl=['c',sel&&'sel',tg&&'tg',c.fr&&'fz',rdy&&s=='p'&&'rdy',c.ht&&'hit',c.lg&&'lg'+s,c.gl&&'gl'].filter(Boolean).join(' ');
+ return`<div class="${cl}" data-id="${c.id}" data-a="c:${c.id}"><span class="mn">💧${c.m}</span>${z=='h'?`<span class="pw">🕯️${c.pw}</span>`:''}<div class="ic">${c.ic}</div><div class="nm">${c.n}</div>${c.sk?`<div class="sk">✦ ${c.sk.n} ${c.sk.c}</div>`:''}<span class="bd">${c.fr?'❄️':''}${c.sh?'🛡️':''}</span><b class="a">${c.atk}</b><b class="h">${c.hp}</b></div>`}
+function laneH(s){const sel=G.sel&&find(G.sel);return G.s[s].b.map((c,i)=>c?cardH(c,'b',s):`<div class="ln ${s=='p'&&sel&&sel.s=='p'&&sel.z=='h'&&G.turn=='p'&&!G.busy?'ok':''}" data-a="l:${s}:${i}">${s=='p'?'+':''}</div>`).join('')}
+function infoH(){
+ const f=G.sel&&find(G.sel),can=G.turn=='p'&&!G.busy&&!G.over;
+ let h=`<div class="in" style="color:var(--mut)">Elinden bir kart seç, boş şeride bırak. Kartlarının yeteneği mana dolunca parlar (mavi çerçeve). Turu bitirince kartların karşısındakine saldırır.</div>`,b='';
+ if(f){const c=f.c,k=c.sk;
+  h=`<div class="in"><b>${c.ic} ${c.n}</b><span>⚔ ${c.atk} · ❤ ${c.hp}/${c.mh} · 💧 ${c.m} (+${c.mg}/tur) · 🕯️ ${c.pw}${c.sh?' · 🛡️'+c.sh:''}${c.fr?' · ❄️ donmuş':''}</span>${k?`<span>✦ <b style="font-size:13px">${k.n}</b> — ${k.c} mana: ${DS[k.t](k.p)}</span>`:'<span>Yeteneği yok, sadece vurur.</span>'}</div>`;
+  if(f.s=='p'&&f.z=='b'&&k)b=`<button class="s" data-a="skill" ${can&&c.m>=k.c&&!c.used?'':'disabled'}>${c.used?'Kullanıldı':'Yetenek'}</button>`;
+  if(G.mode)b=`<button data-a="cancel">İptal</button>`}
+ return`${h}<div class="btns">${b}<button data-a="end" ${can?'':'disabled'}>Turu Bitir</button></div>`}
+function render(){
+ const x=(G.sc+WIN)/(2*WIN)*100,tk=Array.from({length:11},(_,i)=>`<i style="left:${(i+1)/12*100}%"></i>`).join('');
+ $('#app').innerHTML=`<div class="top"><div class="row"><span>RAKİP · deste ${G.s.a.d.length}</span><span>Terazi ${G.sc>0?'+':''}${G.sc} / ±${WIN}</span><span>SEN · deste ${G.s.p.d.length}</span></div><div class="beam" data-id="beam">${tk}<div class="mk" style="left:${x}%"></div></div><div id="msg">${G.msg}</div></div>
+ <div class="hd foe">${G.s.a.h.map(c=>cardH(c,'h','a')).join('')}</div>
+ <div class="lanes foe">${laneH('a')}</div><div class="lanes">${laneH('p')}</div>
+ <div class="hd">${G.s.p.h.map(c=>cardH(c,'h','p')).join('')}</div>
+ <div style="text-align:center;font-size:12px;color:var(--gold)">🕯️ ${'●'.repeat(Math.max(0,G.slots))}${'○'.repeat(Math.max(0,3-G.slots))} kalan çağrı puanı</div>
+ <div class="info">${infoH()}</div>`;
+ for(const[id,t,c]of G.fq){const e=document.querySelector(`[data-id="${id}"]`);if(e){const s=document.createElement('span');s.className='fl '+c;s.textContent=t;e.appendChild(s)}}
+ G.fq=[];for(const s of['p','a'])G.s[s].b.forEach(c=>c&&(c.ht=0))}
+function play(s,c,i){const S=G.s[s];S.h=S.h.filter(x=>x!=c);S.b[i]=c;if(s=='p')G.slots-=c.pw;G.sel=null;msg(`${s=='p'?'Sen':'Rakip'}: ${c.n} oynandı.`);render()}
+async function cast(s,c,t){
+ const k=c.sk,S=G.s[s],O=G.s[s=='p'?'a':'p'];c.m-=k.c;c.used=1;msg(`${c.n}: ${k.n}!`);c.gl=1;render();await sleep(450);
+ switch(k.t){
+ case'dmg':hit(t,k.p);break;
+ case'drain':hit(t,k.p);c.hp=Math.min(c.mh,c.hp+k.p);fl(c.id,'+'+k.p,'g');break;
+ case'heal':t.hp=Math.min(t.mh,t.hp+k.p);fl(t.id,'+'+k.p,'g');break;
+ case'buff':t.atk+=k.p;fl(t.id,'⚔+'+k.p,'g');break;
+ case'shield':t.sh+=k.p;fl(t.id,'🛡'+k.p,'b');break;
+ case'freeze':t.fr=1;fl(t.id,'❄️','b');break;
+ case'scale':shift(s,k.p);break;
+ case'draw':draw(s,k.p);break;
+ case'sweep':O.b.filter(Boolean).forEach(x=>hit(x,k.p));break;
+ case'mana':S.b.forEach(x=>x&&(x.m=Math.min(9,x.m+k.p)));break;
+ case'summon':{const i=S.b.indexOf(null);if(i>=0)S.b[i]=mk(SK)}}
+ c.gl=0;render();await sleep(650)}
+async function attack(s){
+ const o=s=='p'?'a':'p';
+ for(let i=0;i<4&&!G.over;i++){const c=G.s[s].b[i];if(!c||c.fr||c.atk<=0)continue;
+  c.lg=1;render();await sleep(220);const e=G.s[o].b[i];
+  if(e)hit(e,c.atk);else shift(s,c.atk);
+  c.lg=0;render();await sleep(380)}
+ G.s[s].b.forEach(c=>c&&c.fr&&c.fr--);render()}
+async function endTurn(){
+ if(G.busy||G.over)return;G.busy=true;G.sel=null;G.mode=null;msg('Kartların saldırıyor…');render();
+ await attack('p');if(G.over)return;await aiTurn();if(G.over)return;startTurn('p');G.busy=false;render()}
+function aiTarget(c){
+ const S=G.s.a,E=G.s.p,en=E.b.filter(Boolean),al=S.b.filter(Boolean),k=c.sk;
+ switch(k.t){
+ case'dmg':case'drain':{if(!en.length)return false;return en.find(x=>x.hp+x.sh<=k.p)||en.sort((a,b)=>b.atk-a.atk)[0]}
+ case'freeze':{const l=en.filter(x=>!x.fr&&x.atk>0).sort((a,b)=>b.atk-a.atk);return l[0]||false}
+ case'heal':{const l=al.filter(x=>x.hp<x.mh).sort((a,b)=>(b.mh-b.hp)-(a.mh-a.hp));return l[0]||false}
+ case'buff':return al.filter(x=>x.atk>0).sort((a,b)=>b.atk-a.atk)[0]||false;
+ case'shield':return al.sort((a,b)=>a.sh-b.sh||b.atk-a.atk)[0]||false;
+ case'sweep':return en.length>=2||(en.length&&en[0].hp<=k.p)?null:false;
+ case'summon':return S.b.includes(null)?null:false;
+ case'draw':return S.h.length<6&&S.d.length?null:false;
+ case'mana':return al.length>=3?null:false;
+ default:return null}}
+async function aiTurn(){
+ startTurn('a');await sleep(800);const S=G.s.a,E=G.s.p;let slots=3;
+ for(let n=0;n<3&&!G.over;n++){
+  const o=S.h.filter(c=>c.pw<=slots);if(!o.length||!S.b.includes(null))break;
+  o.sort((a,b)=>(b.atk+b.hp)-(a.atk+a.hp)+Math.random()*3-1.5);const c=o[0];
+  const fr=[0,1,2,3].filter(i=>!S.b[i]),fc=fr.filter(i=>E.b[i]),op=fr.filter(i=>!E.b[i]);
+  play('a',c,(c.hp>=3&&fc.length)?pick(fc):op.length?pick(op):pick(fr));slots-=c.pw;await sleep(700)}
+ for(const c of[...S.b]){if(!c||G.over||!S.b.includes(c)||!c.sk||c.m<c.sk.c||c.used)continue;const t=aiTarget(c);if(t!==false)await cast('a',c,t)}
+ if(!G.over){msg('Rakip saldırıyor…');render();await attack('a')}}
+function end(){const w=G.over>0;$('#ov').innerHTML=`<div class="box"><h1>${w?'Zafer!':'Yenilgi'}</h1><p style="text-align:center">${w?'Terazi senin lehine devrildi. Mumlar yanmaya devam ediyor.':'Terazi rakibin tarafına devrildi. Mumlar söndü.'}</p><button onclick="newGame()">Tekrar Oyna</button></div>`;$('#ov').classList.add('on')}
+function intro(){$('#ov').innerHTML=`<div class="box"><h1>🕯️ Kül ve Mum</h1><ul><li>Her turda <b>3 çağrı puanın</b> var; güçlü kartlar daha çok puan harcar.</li><li>Turu bitirince kartların <b>karşısındaki</b> kartı vurur. Karşı şerit boşsa <b>terazi</b> kayar.</li><li>Terazi <b>±${WIN}</b>’ya ulaşan kazanır.</li><li>💧 <b>Mana</b> her tur kartlara gelir. Yeterli olunca kart başına tur başı bir kez <b>yetenek</b> kullanılır.</li><li>Rakibin eli açıktır: ne oynayacağını önceden görürsün.</li></ul><button onclick="newGame()">Oyuna Başla</button></div>`;$('#ov').classList.add('on')}
+$('#app').onclick=async e=>{
+ if(G.busy||G.over||G.turn!='p')return;const t=e.target.closest('[data-a]');
+ if(!t){G.sel=null;G.mode=null;return render()}
+ const[k,x,y]=t.dataset.a.split(':');
+ if(k=='end')return endTurn();
+ if(k=='cancel'){G.mode=null;return render()}
+ if(k=='skill'){const f=find(G.sel);if(!f)return;const c=f.c;if(c.m<c.sk.c||c.used)return;const ty=TT[c.sk.t];
+  if(!ty){G.busy=true;G.sel=null;await cast('p',c,null);G.busy=false;return render()}
+  G.mode=ty;msg('Bir hedef seç.');return render()}
+ if(k=='l'){const f=G.sel&&find(G.sel);if(f&&f.s=='p'&&f.z=='h'&&x=='p'){if(f.c.pw>G.slots){msg('Yeterli çağrı puanın yok.');return render()}play('p',f.c,+y)}return}
+ if(k=='c'){const f=find(x);
+  if(G.mode&&f.z=='b'&&(G.mode=='e'?f.s=='a':f.s=='p')){const c=find(G.sel).c;G.mode=null;G.busy=true;G.sel=null;await cast('p',c,f.c);G.busy=false;return render()}
+  G.mode=null;G.sel=x;render()}};
+intro();
+</script></body></html>
